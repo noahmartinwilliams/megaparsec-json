@@ -27,7 +27,7 @@ jsonEntry = do
 jsonObj :: JSONParser JSONObj
 jsonObj = do
     void $ sc (single '{')
-    entries <- (sc jsonEntry `sepBy` (sc (single ',')))
+    entries <- ((sc jsonEntry) `sepBy1` (sc (single ',')))
     void $ sc (single '}')
     return (JSONObj (Data.Map.fromList entries))
 
