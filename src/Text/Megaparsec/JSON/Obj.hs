@@ -15,7 +15,7 @@ jsonStringThing = do
     return (JSONString str)
 
 jsonThing :: JSONParser JSONObj
-jsonThing = (try (sc jsonFloat) <|> try (sc jsonInt) <|> try (sc jsonList) <|> try (sc jsonObj) <|> try (sc jsonStringThing))
+jsonThing = (try (jsonObj) <|> try (sc jsonFloat) <|> try (sc jsonInt) <|> try (sc jsonList) <|> try (sc jsonStringThing))
 
 jsonEntry :: JSONParser (String, JSONObj)
 jsonEntry = do
